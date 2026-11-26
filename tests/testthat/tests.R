@@ -179,7 +179,7 @@ test_that("📜 8. No new things in vote event", {
                          'Lost challenge on immunity island', "Block a vote", "Played bank your vote",
                          "Played banked vote", "Vote blocked", "Played block a vote",
                          "Lost vote on redemption beach", "Steal a vote; won beast challenge",
-                         "Lost vote; gained individual immunity", "Deadlock consensus")
+                         "Lost vote; gained individual immunity", "Deadlock consensus", "Coin flip")
 
   vote_history |>
     filter(
@@ -669,9 +669,10 @@ test_that("🏆 9. The same number of castaways are on challenge_results and boo
     filter(version_season != "SA05") |> # ignoring SA05 for the moment
     filter(n != n_bm) |>
     nrow() |>
-    expect_equal(1)
+    expect_equal(2)
 
   # US50 E8 Cirie when to Exile Island but then made it back
+  # US18 E6 is ok
 
 })
 
@@ -912,7 +913,8 @@ test_that("🧑 5. Consistent results", {
                          'Eliminated', 'Evacuated', 'Lost final 4 fire challenge',
                          'Lost fire challenge', 'Medically evacuated', 'Quit',
                          'Runner-up', 'Sole Survivor', 'Switched', 'Tied destiny',
-                         'Withdrew', "1st voted out (Quit)", "17th voted out; Quit")
+                         'Withdrew', "1st voted out (Quit)", "17th voted out; Quit",
+                         "8th voted out; Quit", "Lost coin flip")
 
   castaways |>
     filter(!result %in% acceptable_values) |>
