@@ -548,6 +548,16 @@ test_that("📜 32. voted_out_id matches voted_out", {
 
 })
 
+test_that("📜 33. No duplicate rows", {
+
+  vote_history |>
+    group_by(version_season, episode, sog_id, order, vote_order, castaway, vote, vote_event) |>
+    filter(n() > 1) |>
+    nrow() |>
+    expect_equal(0)
+
+})
+
 # CHALLENGES --------------------------------------------------------------
 
 test_that("🏆 1. Challenge summary and challenge results are the same size", {
