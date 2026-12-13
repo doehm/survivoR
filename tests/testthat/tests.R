@@ -179,7 +179,8 @@ test_that("📜 8. No new things in vote event", {
                          'Lost challenge on immunity island', "Block a vote", "Played bank your vote",
                          "Played banked vote", "Vote blocked", "Played block a vote",
                          "Lost vote on redemption beach", "Steal a vote; won beast challenge",
-                         "Lost vote; gained individual immunity", "Deadlock consensus", "Coin flip")
+                         "Lost vote; gained individual immunity", "Deadlock consensus", "Coin flip",
+                         "Safety without choice")
 
   vote_history |>
     filter(
@@ -314,6 +315,8 @@ test_that("📜 17. Vote is also in split vote", {
 
 
 test_that("📜 18. No duplicate votes other than extra votes", {
+
+  # TODO: Fix this
 
   vote_history |>
     group_by(version_season, order, vote_order, castaway) |>
@@ -1312,7 +1315,7 @@ test_that("📿 11. Consistent advantage categories", {
     'Vote Steal', 'Voter Remover', 'Ultimate Vote', 'Disadvantage Future Vote Cast Against you',
     'Black Cowrie', 'Hidden Immunity Idol Clue', 'White Cowrie', 'Practice Advantage',
     'Diplomatic Immunity', 'Tribal Council Pass', 'Outsurance Reward Send Token', 'Save the Date',
-    'Coin Flip', 'Block a Vote', "Preventative Hidden Immunity Idol", "Safety with Power")
+    'Coin Flip', 'Block a Vote', "Preventative Hidden Immunity Idol", "Safety with Power", "Safety without Choice")
 
   advantage_details |>
     filter(!advantage_type %in% acceptable_types) |>
