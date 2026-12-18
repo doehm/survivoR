@@ -32,7 +32,7 @@ You can reach me directly at <danieloehm@gmail.com>.
 
 # Installation
 
-Install from CRAN (**v2.3.12**) or Git (**v2.4.0**).
+Install from CRAN (**v2.3.12**) or Git (**v2.4.1**).
 
 If Git \> CRAN I’d suggest install from Git. We are constantly improving
 the data sets so the github version is likely to be slightly improved.
@@ -47,17 +47,12 @@ devtools::install_github("doehm/survivoR")
 
 # Next release
 
-The next release will be at the conclusion of Season 49.
+The next release will be at the conclusion of Season 52.
 
-# News: survivoR 2.4.0
+# News: survivoR 2.4.1
 
-<img src='https://img.shields.io/badge/col-new-green'/>
-
-- Deprecated datasets:
-  - `viewers` - `episodes` is the direct replacement.
-  - `season_palettes`
-  - `screen_time`
-- Minor updates to castaway result on `castaways`
+- Complete US51 data
+- Confessional time modelled for missing seasons
 
 # survivorstatsdb
 
