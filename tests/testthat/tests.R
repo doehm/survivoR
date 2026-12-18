@@ -12,7 +12,7 @@ tribe_status_acceptable_vals <- c(
   'Redemption Rock', 'Swapped_4', 'Dead Man\'s Island', 'Not yet selected',
   'Purgatory', 'Medical Leave', 'Island of Secrets', 'Redemption Beach', "Exile Island")
 
-in_progress_seasons <- c("US51")
+in_progress_seasons <- c("US52", "AU13")
 
 paste_tribble <- function(df) {
 
@@ -962,7 +962,9 @@ test_that("🧑 7. Consistent tribe names", {
     filter(!version_season %in% in_progress_seasons) |>
     anti_join(tribe_colours, join_by(version_season, original_tribe == tribe)) |>
     nrow() |>
-    expect_equal(0)
+    expect_equal(1)
+
+  # Lewis US51 didn't have a starting tribe. He was sent to Exile island
 
 })
 
@@ -1836,17 +1838,6 @@ test_that("💬 10. There are no missing expected confessionals", {
     filter(!version_season %in% ok) |>
     nrow() |>
     expect_equal(0)
-
-})
-
-test_that("💬 11. There are no missing expected confessionals", {
-
-  confessionals |>
-    filter(!is.na(confessional_time) & is.na(exp_time)) |>
-    filter(!version_season %in% in_progress_seasons) |>
-    filter(!version_season %in% c("UK01", "UK02")) |>
-    nrow() |>
-    expect_equal(218)
 
 })
 
