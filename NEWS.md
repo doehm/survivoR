@@ -1,3 +1,9 @@
+# survivoR 2.4.1
+
+* Complete US51 data
+* New dataset `loved_ones`
+
+
 # survivoR 2.4.0
 
 * Deprecated datasets:

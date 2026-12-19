@@ -1,11 +1,12 @@
 library(tidyverse)
 
-in_code <- "castaway castaway_id confessional_count confessional_time
-          episode exp_count exp_time index_count index_time season
-          time_per_confessional version version_season"
+in_code <- "episode episode_date episode_label episode_length
+          episode_number_overall episode_title imdb_rating n_ratings
+          season version version_season viewers"
 
-in_docs <- "castaway castaway_id confessional_count confessional_time
-          episode exp_count exp_time season version version_season"
+in_docs <- "episode episode_date episode_label episode_length
+          episode_number_overall episode_summary episode_title
+          imdb_rating n_ratings season version version_season viewers"
 
 in_code <- str_split_1(in_code, " ")
 in_code <- in_code[in_code != ""]

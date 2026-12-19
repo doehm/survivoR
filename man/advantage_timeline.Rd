@@ -15,7 +15,7 @@ This data frame contains the following columns:
 \item{\code{castaway_id}}{Castaway ID}
 \item{\code{castaway}}{Castaway}
 \item{\code{advantage_id}}{The \code{advantage_id} key to map to the other \verb{advantage_*} tables}
-\item{\code{final_n}}{FInal n players}
+\item{\code{final_n}}{Final n players}
 \item{\code{holding}}{1 if the player is holding the advantage at this stage of the game}
 }
 }

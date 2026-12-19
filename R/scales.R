@@ -1,51 +1,3 @@
-#' Survivor season colour palette
-#'
-#' \code{ggplot2} scales for each season of Survivor.
-#'
-#' @param season Season number
-#' @param scale_type Discrete or continuous. Input \code{d} or \code{c}.
-#' @param reverse Logical. Reverse the palette?
-#' @param ... Other arguments passed on to methods.
-#'
-#' @details Palettes are created from the logo for the season.
-#'
-#' @return Scale functions for ggplot2
-#'
-#' @import ggplot2
-#' @importFrom stringr str_sub str_extract str_replace
-#' @importFrom grDevices colorRampPalette
-#' @importFrom magrittr %>%
-#'
-#' @rdname scales_survivor
-#'
-#' @examples
-#' library(ggplot2)
-#' library(dplyr)
-#' mpg %>%
-#'   ggplot(aes(x = displ, fill = manufacturer)) +
-#'   geom_histogram(colour = "black") +
-#'   scale_fill_survivor(40)
-survivor_pal <- function(season = NULL, scale_type = "d", reverse = FALSE, ...) {
-  if(is.null(season)) {
-    cat("selecting season 40\n")
-    season <- 40
-  }
-  cols <- unique(survivoR::season_palettes$palette[which(survivoR::season_palettes$season == season)])
-  if(reverse) cols <- rev(cols)
-  switch(
-    str_sub(scale_type, 1, 1),
-    d = function(n) {
-      if(n > length(cols)){
-        colorRampPalette(cols)(n)
-      }else{
-        cols[1:n]
-      }
-    },
-    c = function(n) {
-      colorRampPalette(cols[ round(seq(1, length(cols), length = 3)) ])(200)[floor(n*199)+1]
-    }
-  )
-}
 
 #' Tribes colour palette
 #'
@@ -133,44 +85,6 @@ tribes_pal <- function(season = NULL, scale_type = "d", reverse = FALSE, tribe =
     c = function(n) {
       colorRampPalette(cols[1:3])(200)[floor(n*199)+1]
     }
-  )
-}
-
-#' Survivor fill aesthetic
-#'
-#' @param season Season number
-#' @param scale_type Discrete or continuous. Input \code{d} or \code{c}.
-#' @param reverse Logical. Reverse the palette?
-#' @param ... Other arguments passed on to methods.
-#'
-#' @rdname scales_survivor
-#'
-#' @return Scale functions for ggplot2
-#' @export
-scale_fill_survivor <- function(season = NULL, scale_type = "d", reverse = FALSE, ...) {
- switch(
-   str_sub(scale_type, 1, 1),
-   d = ggplot2::discrete_scale("fill", "survivor", survivor_pal(season, scale_type, reverse = reverse, ...)),
-   c = ggplot2::continuous_scale("fill", "survivor", survivor_pal(season, scale_type, reverse = reverse, ...), guide = "colorbar", ...)
- )
-}
-
-#' Survivor colour aesthetic
-#'
-#' @param season Season number
-#' @param scale_type Discrete or continuous.  Input \code{d} or \code{c}.
-#' @param reverse Logical. Reverse the palette?
-#' @param ... Other arguments passed on to methods.
-#'
-#' @rdname scales_survivor
-#'
-#' @return Scale functions for ggplot2
-#' @export
-scale_colour_survivor <- function(season = NULL, scale_type = "d", reverse = FALSE, ...) {
-  switch(
-    str_sub(scale_type, 1, 1),
-    d = ggplot2::discrete_scale("colour", "survivor", survivor_pal(season, scale_type, reverse = reverse, ...)),
-    c = ggplot2::continuous_scale("colour", "survivor", survivor_pal(season, scale_type, reverse = reverse, ...), guide = "colorbar", ...)
   )
 }
 

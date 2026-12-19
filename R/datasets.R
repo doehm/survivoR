@@ -236,6 +236,9 @@
 #'   \item{\code{voted_out_id}}{ID of the castaway voted_out}
 #'   \item{\code{sog_id}}{Stage of game ID for joining to \code{boot_mapping} and \code{challenge_results}}
 #'   \item{\code{challenge_id}}{Primary key to the \code{challenge_description} data set which contains features of the challenge. The helps map the immunity challenge which result in the tribal.}
+#'   \item{\code{vote_spelling}}{The spelling on the parchment}
+#'   \item{\code{vote_annotations}}{The annotations on the parchment}
+#'   \item{\code{vote_images}}{The images on the parchment}
 #' }
 #' @details This data frame contains a complete history of votes cast across all seasons of Survivor. While there are consistent
 #' events across the seasons there are some unique events such as the 'mutiny' in Survivor: Cook Islands (season 13)
@@ -379,7 +382,6 @@
 #'   \item{\code{viewers}}{Number of viewers (millions) who tuned in}
 #'   \item{\code{imdb_rating}}{IMDb rating for the episode on a scale of 0-10}
 #'   \item{\code{n_ratings}}{The number of ratings submitted to IMDb}
-#'   \item{\code{episode_summary}}{Description of the episode from wikipedia}
 #' }
 #'
 #' @details
@@ -870,6 +872,19 @@
 #'   \item{\code{p_score_jury}}{Scaled jury score - min max bewtween 0 and 1}
 #'   \item{\code{r_score_result}}{Result score}
 #'   \item{\code{p_score_result}}{Scaled result score - min max bewtween 0 and 1}
+#'   \item{\code{p_score_read}}{Scaled read score - min max bewtween 0 and 1}
+#'   \item{\code{p_score_survivability}}{Scaled survivability score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_challenge}}{Scaled challenge threat score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_level}}{Scaled threat level score - min max bewtween 0 and 1}
+#'   \item{\code{p_threat_strategic}}{Scaled strategic threat score - min max bewtween 0 and 1}
+#'   \item{\code{r_score_db_votes}}{User votes score}
+#'   \item{\code{r_score_read}}{Read score}
+#'   \item{\code{r_score_survivability}}{Survivoability score}
+#'   \item{\code{score_read}}{Read score}
+#'   \item{\code{score_survivability}}{Survivability sccore}
+#'   \item{\code{threat_level}}{Threat level}
+#'   \item{\code{threat_level_cat}}{Threat level category}
+#'   \item{\code{threat_level_rank}}{Threat level rank}
 #' }
 #'
 #' @details
@@ -924,7 +939,7 @@
 #'   \item{\code{castaway_id}}{Castaway ID}
 #'   \item{\code{castaway}}{Castaway}
 #'   \item{\code{advantage_id}}{The `advantage_id` key to map to the other `advantage_*` tables}
-#'   \item{\code{final_n}}{FInal n players}
+#'   \item{\code{final_n}}{Final n players}
 #'   \item{\code{holding}}{1 if the player is holding the advantage at this stage of the game}
 #' }
 #'
@@ -932,3 +947,31 @@
 #' \url{https://survivorstatsdb.com}
 #'
 "advantage_timeline"
+
+
+#' Loved ones
+#'
+#' Data on all loved ones. US only.
+#'
+#' @format This data frame contains the following columns:
+#' \describe{
+#'   \item{\code{version}}{Country code for the version of the show}
+#'   \item{\code{season}}{The season number}
+#'   \item{\code{version_season}}{Version season key}
+#'   \item{\code{episode}}{Episode}
+#'   \item{\code{sog_id}}{Stage of game ID}
+#'   \item{\code{challenge_id}}{Challenge ID}
+#'   \item{\code{castaway_id}}{Castaway ID}
+#'   \item{\code{castaway}}{Castaway}
+#'   \item{\code{loved_one_name}}{Name of the castaways loved one}
+#'   \item{\code{loved_one_relationship}}{Relationship to the castaway}
+#'   \item{\code{participated}}{If they participated in the challenge or not}
+#' }
+#'
+#' @details
+#'
+#' A blank entry means teh castaway was in the game but didn't get to see their loved one.
+#'
+#' \url{https://survivorstatsdb.com}
+#'
+"loved_ones"

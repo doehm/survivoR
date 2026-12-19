@@ -64,6 +64,19 @@ This data frame contains the following columns:
 \item{\code{p_score_jury}}{Scaled jury score - min max bewtween 0 and 1}
 \item{\code{r_score_result}}{Result score}
 \item{\code{p_score_result}}{Scaled result score - min max bewtween 0 and 1}
+\item{\code{p_score_read}}{Scaled read score - min max bewtween 0 and 1}
+\item{\code{p_score_survivability}}{Scaled survivability score - min max bewtween 0 and 1}
+\item{\code{p_threat_challenge}}{Scaled challenge threat score - min max bewtween 0 and 1}
+\item{\code{p_threat_level}}{Scaled threat level score - min max bewtween 0 and 1}
+\item{\code{p_threat_strategic}}{Scaled strategic threat score - min max bewtween 0 and 1}
+\item{\code{r_score_db_votes}}{User votes score}
+\item{\code{r_score_read}}{Read score}
+\item{\code{r_score_survivability}}{Survivoability score}
+\item{\code{score_read}}{Read score}
+\item{\code{score_survivability}}{Survivability sccore}
+\item{\code{threat_level}}{Threat level}
+\item{\code{threat_level_cat}}{Threat level category}
+\item{\code{threat_level_rank}}{Threat level rank}
 }
 }
 \usage{

@@ -4,8 +4,8 @@
 
 ## Notes
 
-* Adding new data to all data sets
-* Adding a new data table
-# No new functions
+* Adding new data to all datasets
+* New dataset `loved_ones` added
+* No changes to functions
 
 All checks pass
