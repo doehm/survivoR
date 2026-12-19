@@ -93,6 +93,8 @@ The next release will be at the conclusion of Season 52.
 
 * Complete US51 data
 * Confessional time modelled for missing seasons
+* Devin and Eric were tied for 2nd place however to keep the data clean and ensure existing code doesn't break I need to list one castaway before the other and `order` and `place` fields are sequential. Since Eric received one more vote than Devin I have listed him as 3rd and Devin 2nd, however the `results` field still says Runner-up.
+* For the tied destinies (episode 8), simiarly to season 50 I have recorded them as one tribal (same `sog_id`) but two votes that occur simultaneously. This way consistency will be maintained when summarising the `vote_history` table. For example counting how many votes a castaway recieved during the season doesn't need to consider the tied destinies episode differently, a simple `count` of the `vote` field will yield the correct number. This does mean that a player will get either two successful boots or two votes on the wrong side of the vote even though only one parchment was used. This is ok given the alternative.
 
 
 # survivorstatsdb
