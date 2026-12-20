@@ -32,7 +32,7 @@ You can reach me directly at <danieloehm@gmail.com>.
 
 # Installation
 
-Install from CRAN (**v2.3.12**) or Git (**v2.4.1**).
+Install from CRAN (**v2.4.1**) or Git (**v2.4.1**).
 
 If Git \> CRAN I’d suggest install from Git. We are constantly improving
 the data sets so the github version is likely to be slightly improved.
@@ -118,6 +118,7 @@ There are 21 data sets included in the package:
 | 19 | `survivor_auction` | Records of items bought, winning bidders, and prices paid during the Survivor Auction. |
 | 20 | `survivor_details` | Broad franchise-level details and overarching metadata spanning the show’s history. |
 | 21 | `journeys` | Records of players temporarily leaving camp for Exile Island, Summits, or other cross-tribe excursions. |
+| 21 | `loved_ones` | Details on the loved ones across the seasons including their name, relationship to the player and if they participated in the challenge |
 
 # Issues
 
@@ -137,7 +138,7 @@ A big thank you to:
 
 #### Package contributor and maintainers
 
-- **Carly Levitz** for ongoing data collection and curation
+- **Carly Levitz** for ongoing data collection and curation.
 
 #### Data contributors
 
@@ -147,7 +148,6 @@ A big thank you to:
   Stiles**](https://github.com/stiles/survivor-voteoffs?tab=readme-ov-file)
   for collecting and contributing the acknowledgment features on the
   `castaways` data frame.
-- **Sam** for contributing to the confessional counts
 - **Camilla Bendetti** for collating the personality type data for each
   castaway.
 - **Uygar Sozer** for adding the filming start and end dates for each
